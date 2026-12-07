@@ -220,25 +220,6 @@ export const mainnets: Sablier.EVM.Deployment.LockupV1[] = [
  * @description Testnet deployments for Lockup v1.0
  */
 export const testnets: Sablier.EVM.Deployment.LockupV1[] = [
-  get(chains.arbitrumSepolia.id, {
-    core: {
-      [manifest.core.SABLIER_V2_COMPTROLLER]: "0xA6A0cfA3442053fbB516D55205A749Ef2D33aed9",
-      [manifest.core.SABLIER_V2_LOCKUP_DYNAMIC]: [
-        "0x7938c18a59FaD2bA11426AcfBe8d74F0F598a4D2",
-        2_838_657,
-      ],
-      [manifest.core.SABLIER_V2_LOCKUP_LINEAR]: [
-        "0xa3e36b51B7A456812c92253780f4B15bad56e34c",
-        2_838_659,
-      ],
-      [manifest.core.SABLIER_V2_NFT_DESCRIPTOR]: "0xEe93BFf599C17C6fF8e31F2De6c3e40bd5e51312",
-    },
-    periphery: {
-      [manifest.periphery.SABLIER_V2_ARCHIVE]: "0x2C8fA48361C7D48Dc21b27a3D549402Cf8AE16B0",
-      [manifest.periphery.SABLIER_V2_PROXY_PLUGIN]: "0x7D310803c3824636bAff74e4f80e81ece167c440",
-      [manifest.periphery.SABLIER_V2_PROXY_TARGET]: "0x396A3a169918A4C0B339ECf86C583f46D696254E",
-    },
-  }),
   get(chains.sepolia.id, {
     core: {
       [manifest.core.SABLIER_V2_COMPTROLLER]: "0x2006d43E65e66C5FF20254836E63947FA8bAaD68",

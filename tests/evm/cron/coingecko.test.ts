@@ -28,19 +28,13 @@ const COINGECKO_IDS = {
   "berachain-bera": "BERA",
   binancecoin: "BNB",
   chiliz: "CHZ",
-  coredaoorg: "CORE",
   dai: "DAI",
   ethereum: "ETH",
   hyperliquid: "HYPE",
   iotex: "IOTX",
   monad: "MON",
   "polygon-ecosystem-token": "POL",
-  ronin: "RON",
-  "sei-network": "SEI",
   "sonic-3": "S",
-  sophon: "SOPH",
-  "tangle-network": "TNT",
-  "xdce-crowd-sale": "XDC",
 };
 
 const CoinGeckoResponseSchema = Schema.Struct({
@@ -91,7 +85,6 @@ const COINGECKO_PLATFORM_IDS = {
   "binance-smart-chain": "BNB Chain",
   blast: "Blast",
   chiliz: "Chiliz",
-  core: "Core DAO",
   ethereum: "Ethereum",
   hyperevm: "HyperEVM",
   iotex: "IoTeX",
@@ -102,15 +95,9 @@ const COINGECKO_PLATFORM_IDS = {
   "morph-l2": "Morph",
   "optimistic-ethereum": "Optimism",
   "polygon-pos": "Polygon",
-  ronin: "Ronin",
   scroll: "Scroll",
-  "sei-v2": "Sei",
   sonic: "Sonic",
-  sophon: "Sophon",
-  taiko: "Taiko",
-  unichain: "Unichain",
   xdai: "Gnosis",
-  "xdc-network": "XDC",
   zksync: "zkSync",
 };
 

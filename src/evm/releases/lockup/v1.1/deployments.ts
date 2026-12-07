@@ -283,27 +283,6 @@ export const mainnets: Sablier.EVM.Deployment.LockupV1[] = [
  * @description Testnet deployments for Lockup v1.1
  */
 export const testnets: Sablier.EVM.Deployment.LockupV1[] = [
-  get(chains.arbitrumSepolia.id, {
-    core: {
-      [manifest.core.SABLIER_V2_COMPTROLLER]: "0xA6A0cfA3442053fbB516D55205A749Ef2D33aed9",
-      [manifest.core.SABLIER_V2_LOCKUP_DYNAMIC]: [
-        "0x8c8102b92B1f31cC304A085D490796f4DfdF7aF3",
-        3_070_425,
-      ],
-      [manifest.core.SABLIER_V2_LOCKUP_LINEAR]: [
-        "0x483bdd560dE53DC20f72dC66ACdB622C5075de34",
-        3_070_374,
-      ],
-      [manifest.core.SABLIER_V2_NFT_DESCRIPTOR]: "0x593050f0360518C3A4F11c32Eb936146e1096FD1",
-    },
-    periphery: {
-      [manifest.periphery.SABLIER_V2_BATCH]: "0x72D921E579aB7FC5D19CD398B6be24d626Ccb6e7",
-      [manifest.periphery.SABLIER_V2_MERKLE_STREAMER_FACTORY]: [
-        "0xcc87b1A4de285832f226BD585bd54a2184D32105",
-        2_972_055,
-      ],
-    },
-  }),
   get(chains.baseSepolia.id, {
     core: {
       [manifest.core.SABLIER_V2_COMPTROLLER]: "0x90b1C663314cFb55c8FF6f9a50a8D57a2D83a664",
@@ -326,27 +305,6 @@ export const testnets: Sablier.EVM.Deployment.LockupV1[] = [
     },
   }),
 
-  get(chains.optimismSepolia.id, {
-    core: {
-      [manifest.core.SABLIER_V2_COMPTROLLER]: "0x6587166c4F4E0b6203549463EbAB4dBeFA63fd8f",
-      [manifest.core.SABLIER_V2_LOCKUP_DYNAMIC]: [
-        "0xf9e4095C1dfC058B34135C5c48cae66a8D2b3Aa5",
-        7_451_817,
-      ],
-      [manifest.core.SABLIER_V2_LOCKUP_LINEAR]: [
-        "0xe59D28bEF2D37E99b93E734ed1dDcFc4B9C1bf73",
-        7_451_817,
-      ],
-      [manifest.core.SABLIER_V2_NFT_DESCRIPTOR]: "0x3590f54c5d3d83BA68c17cF5C28DB89C5d1DfA10",
-    },
-    periphery: {
-      [manifest.periphery.SABLIER_V2_BATCH]: "0x65D3A5b99372ef59E741EE768443dF884aB56E0b",
-      [manifest.periphery.SABLIER_V2_MERKLE_STREAMER_FACTORY]: [
-        "0x9b6cC73522f22Ad3f2F8187e892A51b95f1A0E8a",
-        7_452_590,
-      ],
-    },
-  }),
   get(chains.sepolia.id, {
     core: {
       [manifest.core.SABLIER_V2_COMPTROLLER]: "0x2006d43E65e66C5FF20254836E63947FA8bAaD68",
@@ -365,27 +323,6 @@ export const testnets: Sablier.EVM.Deployment.LockupV1[] = [
       [manifest.periphery.SABLIER_V2_MERKLE_STREAMER_FACTORY]: [
         "0xBacC1d151A78eeD71D504f701c25E8739DC0262D",
         4_904_900,
-      ],
-    },
-  }),
-  get(chains.zksyncSepolia.id, {
-    core: {
-      [manifest.core.SABLIER_V2_COMPTROLLER]: "0xEB4570723ae207a0473D73B3c2B255b0D5Ec9f01",
-      [manifest.core.SABLIER_V2_LOCKUP_DYNAMIC]: [
-        "0xe101C69A6f9c071Ab79aEE0be56928565962F56d",
-        2_108_902,
-      ],
-      [manifest.core.SABLIER_V2_LOCKUP_LINEAR]: [
-        "0xdFC6F5D327dcF5DB579eC1b47fb260F93e042409",
-        2_108_909,
-      ],
-      [manifest.core.SABLIER_V2_NFT_DESCRIPTOR]: "0xABF4a24519c9A3c68a354FD6d5D4429De0A0D36C",
-    },
-    periphery: {
-      [manifest.periphery.SABLIER_V2_BATCH]: "0x5F812F1332A2294149b9e1cBd216a5eED12cEbDD",
-      [manifest.periphery.SABLIER_V2_MERKLE_STREAMER_FACTORY]: [
-        "0xd9a834135c816FFd133a411a36219aAFD190fF97",
-        2_107_139,
       ],
     },
   }),

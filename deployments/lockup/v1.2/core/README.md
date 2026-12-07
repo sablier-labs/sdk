@@ -36,10 +36,10 @@ Abstract is based on zkSync and therefore requires to be deployed using
 | Via IR         | true   |
 | Zksolc         | 1.5.7  |
 
-### Core Dao and Linea
+### Linea
 
 Due to the lack of [EIP-3855](https://eips.ethereum.org/EIPS/eip-3855) support, we had to use the following settings for
-Core Dao and Linea:
+Linea:
 
 | Setting        | Value  |
 | :------------- | :----- |
@@ -72,14 +72,10 @@ The CREATE2 salts used during deployment:
 | Optimism        | ChainID 10, Version 1.2.0     |
 | Polygon         | ChainID 137, Version 1.2.0    |
 | Scroll          | ChainID 534352, Version 1.2.0 |
-| Taiko Mainnet   | ChainID 167000, Version 1.2.0 |
 
 ### Testnets
 
-| Chain            | Salt                            |
-| :--------------- | :------------------------------ |
-| Arbitrum Sepolia | ChainID 421614, Version 1.2.0   |
-| Base Sepolia     | ChainID 84532, Version 1.2.0    |
-| Linea Sepolia    | ChainID 59141, Version 1.2.0    |
-| Optimism Sepolia | ChainID 11155420, Version 1.2.0 |
-| Sepolia          | ChainID 11155111, Version 1.2.0 |
+| Chain        | Salt                            |
+| :----------- | :------------------------------ |
+| Base Sepolia | ChainID 84532, Version 1.2.0    |
+| Sepolia      | ChainID 11155111, Version 1.2.0 |

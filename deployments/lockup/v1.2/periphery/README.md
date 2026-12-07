@@ -71,12 +71,9 @@ The CREATE2 salts used during deployment:
 | Optimism        | ChainID 10, Version 1.2.0     |
 | Polygon         | ChainID 137, Version 1.2.0    |
 | Scroll          | ChainID 534352, Version 1.2.0 |
-| Taiko Mainnet   | ChainID 167000, Version 1.2.0 |
 
 ### Testnets
 
-| Chain            | Salt                            |
-| :--------------- | :------------------------------ |
-| Arbitrum Sepolia | ChainID 421614, Version 1.2.0   |
-| Optimism Sepolia | ChainID 11155420, Version 1.2.0 |
-| Sepolia          | ChainID 11155111, Version 1.2.0 |
+| Chain   | Salt                            |
+| :------ | :------------------------------ |
+| Sepolia | ChainID 11155111, Version 1.2.0 |

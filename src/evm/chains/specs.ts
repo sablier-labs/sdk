@@ -1,7 +1,6 @@
 import {
   abstract as _abstract,
   arbitrum as _arbitrum,
-  arbitrumSepolia as _arbitrumSepolia,
   avalanche as _avalanche,
   base as _base,
   baseSepolia as _baseSepolia,
@@ -9,34 +8,24 @@ import {
   blast as _blast,
   bsc as _bsc,
   chiliz as _chiliz,
-  coreDao as _coreDao,
   gnosis as _gnosis,
   hyperEvm as _hyperEvm,
   lightlinkPhoenix as _lightlinkPhoenix,
   linea as _linea,
-  lineaSepolia as _lineaSepolia,
   mainnet as _mainnet,
   mode as _mode,
   monad as _monad,
   morph as _morph,
   optimism as _optimism,
-  optimismSepolia as _optimismSepolia,
   polygon as _polygon,
-  ronin as _ronin,
   scroll as _scroll,
-  sei as _sei,
   sepolia as _sepolia,
   sonic as _sonic,
-  sophon as _sophon,
-  taiko as _taiko,
-  unichain as _unichain,
-  xdc as _xdc,
   zksync as _zksync,
-  zksyncSepoliaTestnet as _zksyncSepoliaTestnet,
 } from "viem/chains";
 // import { berachain } from "viem/chains/definitions/zksync";
 import type { ChainSpec } from "./builder.js";
-import { denergy, robinhood, tangle } from "./custom.js";
+import { denergy, robinhood } from "./custom.js";
 
 const COIN_GECKO = {
   eth: "ethereum",
@@ -76,21 +65,6 @@ export const chainSpecs = {
     rpc: {
       alchemy: "arb-mainnet",
       infura: "arbitrum-mainnet",
-    },
-  },
-  /* -------------------------------------------------------------------------- */
-  /*                              ARBITRUM SEPOLIA                              */
-  /* -------------------------------------------------------------------------- */
-  arbitrumSepolia: {
-    base: _arbitrumSepolia,
-    meta: {
-      slug: "arbitrum-sepolia",
-    },
-    nativeCurrency: {
-      coinGeckoId: COIN_GECKO.eth,
-    },
-    rpc: {
-      infura: "arbitrum-sepolia",
     },
   },
   /* -------------------------------------------------------------------------- */
@@ -228,20 +202,6 @@ export const chainSpecs = {
     },
   },
   /* -------------------------------------------------------------------------- */
-  /*                                  CORE DAO                                  */
-  /* -------------------------------------------------------------------------- */
-  coreDao: {
-    base: _coreDao,
-    meta: {
-      coinGeckoPlatformId: "core",
-      slug: "core-dao",
-      ui: "NOT_SUPPORTED",
-    },
-    nativeCurrency: {
-      coinGeckoId: "coredaoorg",
-    },
-  },
-  /* -------------------------------------------------------------------------- */
   /*                                  DENERGY                                   */
   /* -------------------------------------------------------------------------- */
   denergy: {
@@ -320,23 +280,6 @@ export const chainSpecs = {
     rpc: {
       alchemy: "linea-mainnet",
       infura: "linea-mainnet",
-    },
-  },
-  /* -------------------------------------------------------------------------- */
-  /*                               LINEA SEPOLIA                                */
-  /* -------------------------------------------------------------------------- */
-  lineaSepolia: {
-    base: _lineaSepolia,
-    meta: {
-      name: "Linea Sepolia",
-      slug: "linea-sepolia",
-    },
-    nativeCurrency: {
-      coinGeckoId: COIN_GECKO.eth,
-    },
-    rpc: {
-      alchemy: "linea-sepolia",
-      infura: "linea-sepolia",
     },
   },
   /* -------------------------------------------------------------------------- */
@@ -440,22 +383,6 @@ export const chainSpecs = {
     },
   },
   /* -------------------------------------------------------------------------- */
-  /*                              OPTIMISM SEPOLIA                              */
-  /* -------------------------------------------------------------------------- */
-  optimismSepolia: {
-    base: _optimismSepolia,
-    meta: {
-      slug: "optimism-sepolia",
-    },
-    nativeCurrency: {
-      coinGeckoId: COIN_GECKO.eth,
-    },
-    rpc: {
-      alchemy: "opt-sepolia",
-      infura: "optimism-sepolia",
-    },
-  },
-  /* -------------------------------------------------------------------------- */
   /*                                   POLYGON                                  */
   /* -------------------------------------------------------------------------- */
   polygon: {
@@ -496,22 +423,6 @@ export const chainSpecs = {
     },
   },
   /* -------------------------------------------------------------------------- */
-  /*                                    RONIN                                   */
-  /* -------------------------------------------------------------------------- */
-  ronin: {
-    base: _ronin,
-    meta: {
-      coinGeckoPlatformId: "ronin",
-      ui: "NOT_SUPPORTED",
-    },
-    nativeCurrency: {
-      coinGeckoId: "ronin",
-    },
-    rpc: {
-      alchemy: "ronin-mainnet",
-    },
-  },
-  /* -------------------------------------------------------------------------- */
   /*                                   SCROLL                                   */
   /* -------------------------------------------------------------------------- */
   scroll: {
@@ -526,33 +437,6 @@ export const chainSpecs = {
     rpc: {
       alchemy: "scroll-mainnet",
       infura: "scroll-mainnet",
-    },
-  },
-  /* -------------------------------------------------------------------------- */
-  /*                                     SEI                                    */
-  /* -------------------------------------------------------------------------- */
-  sei: {
-    base: _sei,
-    meta: {
-      coinGeckoPlatformId: "sei-v2",
-      ui: "NOT_SUPPORTED",
-    },
-    nativeCurrency: {
-      coinGeckoId: "sei-network",
-      wrapperContract: "0xE30feDd158A2e3b13e9badaeABaFc5516e95e8C7",
-    },
-    overrides: {
-      blockExplorers: {
-        default: { name: "Explorer", url: "https://seiscan.io" },
-      },
-      rpcUrls: {
-        default: {
-          http: ["https://evm-rpc.sei-apis.com", "https://sei.drpc.org"],
-        },
-      },
-    },
-    rpc: {
-      alchemy: "sei-mainnet",
     },
   },
   /* -------------------------------------------------------------------------- */
@@ -589,97 +473,6 @@ export const chainSpecs = {
     },
   },
   /* -------------------------------------------------------------------------- */
-  /*                                   SOPHON                                   */
-  /* -------------------------------------------------------------------------- */
-  sophon: {
-    base: _sophon,
-    meta: {
-      coinGeckoPlatformId: "sophon",
-      isZk: true,
-      ui: "NOT_SUPPORTED",
-    },
-    nativeCurrency: {
-      coinGeckoId: "sophon",
-    },
-    overrides: {
-      blockExplorers: {
-        default: { name: "Explorer", url: "https://sophscan.xyz" },
-      },
-    },
-    rpc: {
-      routemesh: false,
-    },
-  },
-  /* -------------------------------------------------------------------------- */
-  /*                                    TAIKO                                   */
-  /* -------------------------------------------------------------------------- */
-  taiko: {
-    base: _taiko,
-    meta: {
-      coinGeckoPlatformId: "taiko",
-      name: "Taiko",
-      ui: "NOT_SUPPORTED",
-    },
-    nativeCurrency: {
-      coinGeckoId: COIN_GECKO.eth,
-      wrapperContract: "0x4200000000000000000000000000000000000006",
-    },
-  },
-  /* -------------------------------------------------------------------------- */
-  /*                                   TANGLE                                   */
-  /* -------------------------------------------------------------------------- */
-  tangle: {
-    base: tangle,
-    meta: {},
-    nativeCurrency: {
-      coinGeckoId: "tangle-network",
-    },
-    rpc: {
-      routemesh: false,
-    },
-  },
-  /* -------------------------------------------------------------------------- */
-  /*                                  UNICHAIN                                  */
-  /* -------------------------------------------------------------------------- */
-  unichain: {
-    base: _unichain,
-    meta: {
-      coinGeckoPlatformId: "unichain",
-      ui: "NOT_SUPPORTED",
-    },
-    nativeCurrency: {
-      coinGeckoId: COIN_GECKO.eth,
-      wrapperContract: "0x4200000000000000000000000000000000000006",
-    },
-    rpc: {
-      alchemy: "unichain-mainnet",
-      infura: "unichain-mainnet",
-    },
-  },
-  /* -------------------------------------------------------------------------- */
-  /*                                     XDC                                    */
-  /* -------------------------------------------------------------------------- */
-  xdc: {
-    base: _xdc,
-    meta: {
-      coinGeckoPlatformId: "xdc-network",
-      name: "XDC",
-    },
-    nativeCurrency: {
-      coinGeckoId: "xdce-crowd-sale",
-      wrapperContract: "0x951857744785E80e2De051c32EE7b25f9c458C42",
-    },
-    overrides: {
-      // Pin public RPCs that serve Node clients: viem's default, rpc.xdcrpc.com, rate-limits, and the
-      // xinfin.network RPCs answer Node's default `node` User-Agent with a Cloudflare 403.
-      rpcUrls: {
-        default: {
-          http: ["https://rpc.xdc.network", "https://xdc.public-rpc.com"],
-        },
-      },
-    },
-  },
-  /* -------------------------------------------------------------------------- */
   /*                                   ZKSYNC                                   */
   /* -------------------------------------------------------------------------- */
   zksync: {
@@ -704,28 +497,6 @@ export const chainSpecs = {
     rpc: {
       alchemy: "zksync-mainnet",
       infura: "zksync-mainnet",
-    },
-  },
-  /* -------------------------------------------------------------------------- */
-  /*                              ZKSYNC SEPOLIA                                */
-  /* -------------------------------------------------------------------------- */
-  zksyncSepolia: {
-    base: _zksyncSepoliaTestnet,
-    meta: {
-      isZk: true,
-      slug: "zksync-sepolia",
-    },
-    nativeCurrency: {
-      coinGeckoId: COIN_GECKO.eth,
-    },
-    overrides: {
-      blockExplorers: {
-        default: {
-          apiUrl: "https://block-explorer-api.sepolia.zksync.dev/api",
-          name: "ZKsync Explorer",
-          url: "https://sepolia.explorer.zksync.io",
-        },
-      },
     },
   },
 } satisfies Record<string, ChainSpec>;

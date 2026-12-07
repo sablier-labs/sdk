@@ -38,7 +38,4 @@ export const mainnets: Sablier.EVM.Deployment[] = [
   get(chains.polygon.id, {
     [manifest.SABLIER]: "0xAC18EAB6592F5fF6F9aCf5E0DCE0Df8E49124C06",
   }),
-  get(chains.ronin.id, {
-    [manifest.SABLIER]: "0xDe9dCc27aa1552d591Fc9B9c21881feE43BD8118",
-  }),
 ];

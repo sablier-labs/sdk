@@ -145,7 +145,7 @@ export const truncate = truncateAddress;
  *
  * @param opts - Configuration object
  * @param opts.alias - Contract/program alias (e.g., "LL2", "LK2", "FL2" for EVM; "LL" for Solana)
- * @param opts.chainId - Chain ID (EVM chains or Solana chains: 900000010, 900000020)
+ * @param opts.chainId - EVM chain ID or the Solana Mainnet Beta ID (900000010)
  * @param opts.tokenId - Stream/airdrop token ID
  * @param opts.protocol - Optional protocol to disambiguate aliases
  * @returns Stream ID in format "0xabc...-1-123" (EVM) or "DYw8jC...-900000010-123" (Solana)

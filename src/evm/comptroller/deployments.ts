@@ -55,9 +55,6 @@ const mainnets = [
   get(chains.chiliz.id, {
     [manifest.SABLIER_COMPTROLLER]: [DEFAULT_ADDRESS, 27_326_583],
   }),
-  get(chains.coreDao.id, {
-    [manifest.SABLIER_COMPTROLLER]: [DEFAULT_ADDRESS, 28_473_497],
-  }),
   get(chains.denergy.id, {
     [manifest.SABLIER_COMPTROLLER]: ["0x946654AB30Dd6eD10236C89f2C8B2719df653691", 691_574],
   }),
@@ -97,17 +94,8 @@ const mainnets = [
   get(chains.scroll.id, {
     [manifest.SABLIER_COMPTROLLER]: [DEFAULT_ADDRESS, 21_895_919],
   }),
-  get(chains.sei.id, {
-    [manifest.SABLIER_COMPTROLLER]: [DEFAULT_ADDRESS, 169_828_207],
-  }),
   get(chains.sonic.id, {
     [manifest.SABLIER_COMPTROLLER]: [DEFAULT_ADDRESS, 48_050_064],
-  }),
-  get(chains.unichain.id, {
-    [manifest.SABLIER_COMPTROLLER]: [DEFAULT_ADDRESS, 27_984_892],
-  }),
-  get(chains.xdc.id, {
-    [manifest.SABLIER_COMPTROLLER]: [DEFAULT_ADDRESS, 94_010_976],
   }),
   get(chains.zksync.id, {
     [manifest.SABLIER_COMPTROLLER]: [DEFAULT_ADDRESS, 64_868_283],
@@ -118,14 +106,8 @@ const mainnets = [
  * @description Testnet deployments for Comptroller.
  */
 const testnets = [
-  get(chains.arbitrumSepolia.id, {
-    [manifest.SABLIER_COMPTROLLER]: [DEFAULT_ADDRESS, 197_780_828],
-  }),
   get(chains.baseSepolia.id, {
     [manifest.SABLIER_COMPTROLLER]: [DEFAULT_ADDRESS, 31_493_735],
-  }),
-  get(chains.optimismSepolia.id, {
-    [manifest.SABLIER_COMPTROLLER]: [DEFAULT_ADDRESS, 33_476_910],
   }),
   get(chains.sepolia.id, {
     [manifest.SABLIER_COMPTROLLER]: [DEFAULT_ADDRESS, 9_272_981],

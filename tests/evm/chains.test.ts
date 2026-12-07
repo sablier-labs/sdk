@@ -19,7 +19,6 @@ import { Protocol } from "@/src/evm/enums.js";
 import { releasesQueries } from "@/src/evm/releases/queries.js";
 import { getDeploymentsDir } from "@/src/internal/helpers.js";
 import type { Sablier } from "@/src/types.js";
-import { MISSING_CHAIN_IDS, MISSING_CHAIN_SLUGS } from "./helpers/missing.js";
 
 class GlobbyError extends Data.TaggedError("GlobbyError")<{
   readonly pattern: string;
@@ -28,9 +27,7 @@ class GlobbyError extends Data.TaggedError("GlobbyError")<{
 
 const chainValues = Object.values(chains);
 
-const KNOWN_SLUGS = chainValues
-  .filter((chain) => !MISSING_CHAIN_IDS.includes(chain.id))
-  .map((chain) => chain.slug);
+const KNOWN_SLUGS = chainValues.map((chain) => chain.slug);
 
 describe("Package chains are in sync with broadcasts", () => {
   let broadcastSlugs: string[] = [];
@@ -59,8 +56,7 @@ describe("Package chains are in sync with broadcasts", () => {
   it.effect("should not have any unknown chain in broadcasts", () =>
     Effect.gen(function* () {
       errors.clear();
-      const allowedSlugs = [...KNOWN_SLUGS, ...MISSING_CHAIN_SLUGS];
-      const extraChains = broadcastSlugs.filter((slug) => !allowedSlugs.includes(slug));
+      const extraChains = broadcastSlugs.filter((slug) => !KNOWN_SLUGS.includes(slug));
 
       for (const slug of extraChains) {
         errors.add(`Chain "${slug}" found in broadcasts but NOT defined in package`);

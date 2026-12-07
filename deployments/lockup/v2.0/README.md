@@ -20,14 +20,12 @@
 | Default  | Foundry | Shanghai | 570            | 0.8.26       | true   |
 | HyperEVM | Foundry | Paris    | 10             | 0.8.22       | true   |
 | Linea    | Foundry | Paris    | 100            | 0.8.26       | true   |
-| Tangle   | Hardhat | Paris    | 100            | 0.8.26       | true   |
 
-For deployments on the zkSync based chains, the following settings were used:
+Abstract and zkSync used the following compiler settings.
 
 | Chains   | Tool                                                                             | EVM   | Optimizer Runs | Solc Version | zkSolc | Via IR |
 | :------- | :------------------------------------------------------------------------------- | :---- | :------------- | :----------- | :----- | :----- |
 | Abstract | [Hardhat-zksync](https://docs.abs.xyz/build-on-abstract/smart-contracts/hardhat) | Paris | 1000           | 0.8.26       | 1.5.11 | true   |
-| Sophon   | [Hardhat-zksync](https://docs.sophon.xyz/build/interact/hardhat)                 | Paris | 1000           | 0.8.26       | 1.5.12 | true   |
 | zkSync   | [Hardhat-zksync](https://docs.zksync.io/zksync-era/tooling/hardhat)              | Paris | 1000           | 0.8.26       | 1.5.11 | true   |
 
 ## Salts
@@ -46,7 +44,6 @@ The CREATE2 salts used during deployment. A "No Salt" value means that the contr
 | Blast           | ChainID 81457, Version 2.0.0  |
 | BNB Smart Chain | ChainID 56, Version 2.0.0     |
 | Chiliz          | No Salt                       |
-| Core DAO        | ChainID 1116, Version 2.0.0   |
 | Gnosis          | ChainID 100, Version 2.0.0    |
 | HyperEVM        | ChainID 999, Version 2.0.0    |
 | Linea           | ChainID 59144, Version 2.0.0  |
@@ -57,22 +54,12 @@ The CREATE2 salts used during deployment. A "No Salt" value means that the contr
 | Polygon         | ChainID 137, Version 2.0.0    |
 | Scroll          | ChainID 534352, Version 2.0.0 |
 | Sonic           | ChainID 146, Version 2.0.0    |
-| Sophon          | No Salt                       |
-| Sei             | ChainID 1329, Version 2.0.0   |
-| Taiko Mainnet   | ChainID 167000, Version 2.0.0 |
-| Tangle          | No Salt                       |
-| Unichain        | ChainID 130, Version 2.0.0    |
-| XDC             | ChainID 50, Version 2.0.0     |
 | zkSync Era      | No Salt                       |
 
 ### Testnets
 
-| Chain            | Salt                            |
-| :--------------- | :------------------------------ |
-| Arbitrum Sepolia | No Salt                         |
-| Base Sepolia     | No Salt                         |
-| Linea Sepolia    | ChainID 59141, Version 2.0.0    |
-| Monad Testnet    | ChainID 10143, Version 2.0.0    |
-| Optimism Sepolia | ChainID 11155420, Version 2.0.0 |
-| Sepolia          | ChainID 11155111, Version 2.0.0 |
-| zkSync Sepolia   | No Salt                         |
+| Chain         | Salt                            |
+| :------------ | :------------------------------ |
+| Base Sepolia  | No Salt                         |
+| Monad Testnet | ChainID 10143, Version 2.0.0    |
+| Sepolia       | ChainID 11155111, Version 2.0.0 |

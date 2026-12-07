@@ -22,14 +22,12 @@
 | Default  | Foundry | Shanghai | 1000           | 0.8.26       | true   |
 | HyperEVM | Foundry | Paris    | 100            | 0.8.22       | true   |
 | Linea    | Foundry | Paris    | 800            | 0.8.26       | true   |
-| Tangle   | Hardhat | Paris    | 100            | 0.8.26       | true   |
 
-For deployments on the zkSync based chains, the following settings were used:
+Abstract and zkSync used the following compiler settings.
 
 | Chains   | Tool                                                                             | EVM   | Optimizer Runs | Solc Version | zkSolc | Via IR |
 | :------- | :------------------------------------------------------------------------------- | :---- | :------------- | :----------- | :----- | :----- |
 | Abstract | [Hardhat-zksync](https://docs.abs.xyz/build-on-abstract/smart-contracts/hardhat) | Paris | 1000           | 0.8.26       | 1.5.11 | true   |
-| Sophon   | [Hardhat-zksync](https://docs.sophon.xyz/build/interact/hardhat)                 | Paris | 1000           | 0.8.26       | 1.5.12 | true   |
 | zkSync   | [Hardhat-zksync](https://docs.zksync.io/zksync-era/tooling/hardhat)              | Paris | 1000           | 0.8.26       | 1.5.11 | true   |
 
 ## Salts
@@ -58,23 +56,13 @@ opcode:
 | Optimism        | ChainID 10, Version 1.3.0     |
 | Polygon         | ChainID 137, Version 1.3.0    |
 | Scroll          | ChainID 534352, Version 1.3.0 |
-| Sei             | ChainID 1329, Version 1.3.0   |
 | Sonic           | ChainID 146, Version 1.3.0    |
-| Sophon          | No Salt                       |
-| Taiko Mainnet   | ChainID 167000, Version 1.3.0 |
-| Tangle          | No Salt                       |
-| Unichain        | ChainID 130, Version 1.3.0    |
-| XDC             | ChainID 50, Version 1.3.0     |
 | zkSync Era      | No Salt                       |
 
 ### Testnets
 
-| Chain            | Salt                            |
-| :--------------- | :------------------------------ |
-| Arbitrum Sepolia | ChainID 421614, Version 1.3.0   |
-| Base Sepolia     | No Salt                         |
-| Linea Sepolia    | ChainID 59141, Version 1.3.0    |
-| Monad Testnet    | ChainID 10143, Version 1.3.0    |
-| Optimism Sepolia | ChainID 11155420, Version 1.3.0 |
-| Sepolia          | ChainID 11155111, Version 1.3.0 |
-| zkSync Sepolia   | No Salt                         |
+| Chain         | Salt                            |
+| :------------ | :------------------------------ |
+| Base Sepolia  | No Salt                         |
+| Monad Testnet | ChainID 10143, Version 1.3.0    |
+| Sepolia       | ChainID 11155111, Version 1.3.0 |

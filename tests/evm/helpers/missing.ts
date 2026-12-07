@@ -14,14 +14,10 @@ const MISSING_FLOW: VersionMap = {
   "v1.0": {
     [chains.lightlink.id]: ["all"],
     [chains.zksync.id]: ["all"],
-    [chains.zksyncSepolia.id]: ["all"],
   },
 };
 
 const MISSING_LOCKUP: VersionMap = {
-  "v1.0": {
-    [chains.arbitrumSepolia.id]: ["all"],
-  },
   "v1.1": {
     [chains.mainnet.id]: [
       lockupV1_1.core.SABLIER_V2_LOCKUP_DYNAMIC,
@@ -44,18 +40,12 @@ const MISSING_LOCKUP: VersionMap = {
       lockupV1_1.core.SABLIER_V2_NFT_DESCRIPTOR,
       ...Object.values(lockupV1_1.periphery),
     ],
-    [chains.arbitrumSepolia.id]: [
-      lockupV1_1.core.SABLIER_V2_COMPTROLLER,
-      lockupV1_1.core.SABLIER_V2_NFT_DESCRIPTOR,
-    ],
     [chains.sepolia.id]: [lockupV1_1.core.SABLIER_V2_NFT_DESCRIPTOR],
-    [chains.zksyncSepolia.id]: ["all"],
   },
   "v1.2": {
     [chains.sepolia.id]: ["all"],
   },
   "v2.0": {
-    [chains.coreDao.id]: ["all"],
     [chains.zksync.id]: ["all"],
   },
   "v4.0": {
@@ -77,20 +67,11 @@ const INVALID_BROADCASTS: InvalidBroadcastMap = {
   },
 };
 
-// Chains for which we completely lack broadcasts.
-const MISSING_CHAIN_ENTRIES = [chains.ronin, chains.tangle] as const;
-export const MISSING_CHAIN_IDS: number[] = MISSING_CHAIN_ENTRIES.map((c) => c.id);
-export const MISSING_CHAIN_SLUGS: string[] = MISSING_CHAIN_ENTRIES.map((c) => c.slug);
-
 export function isKnownMissing(
   release: Sablier.EVM.Release,
   chain: Sablier.EVM.Chain,
   contractName: string
 ): boolean {
-  if (MISSING_CHAIN_IDS.includes(chain.id)) {
-    return true;
-  }
-
   const missingContracts = getPath<string[]>(MISSING_CONTRACTS, [
     release.protocol,
     release.version,

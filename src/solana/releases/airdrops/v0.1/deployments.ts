@@ -26,15 +26,3 @@ export const mainnets: Sablier.Solana.Deployment[] = [
     ],
   }),
 ];
-
-/**
- * @description Devnet deployments for Airdrops v0.1
- */
-export const testnets: Sablier.Solana.Deployment[] = [
-  get(chains.solanaDevnet.id, {
-    [manifest.SABLIER_MERKLE_INSTANT]: [
-      "7XrxoQejBoGouW4V3aozTSwub7xSDjYqB4Go7YLjF9rV",
-      408_019_095,
-    ],
-  }),
-];

@@ -10,7 +10,6 @@ const chains = buildChains(chainSpecs);
 export const {
   abstract,
   arbitrum,
-  arbitrumSepolia,
   avalanche,
   base,
   baseSepolia,
@@ -18,31 +17,23 @@ export const {
   blast,
 
   bsc,
-  coreDao,
   gnosis,
   hyperevm,
   lightlink,
   linea,
-  lineaSepolia,
   mainnet,
   mode,
 
   morph,
   optimism,
-  optimismSepolia,
   polygon,
-  ronin,
   scroll,
   sepolia,
   sonic,
-  taiko,
-  unichain,
-  xdc,
 } = chains;
 
 /* -------------------------------------------------------------------------- */
 /*                             CUSTOM DEFINITIONS                             */
 /* -------------------------------------------------------------------------- */
 
-export const { chiliz, denergy, monad, robinhood, sei, sophon, tangle, zksync, zksyncSepolia } =
-  chains;
+export const { chiliz, denergy, monad, robinhood, zksync } = chains;

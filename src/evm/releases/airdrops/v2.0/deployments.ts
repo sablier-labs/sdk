@@ -163,24 +163,6 @@ export const mainnets: Sablier.EVM.Deployment[] = [
       27_498_561,
     ],
   }),
-  get(chains.coreDao.id, {
-    [manifest.SABLIER_FACTORY_MERKLE_INSTANT]: [
-      "0xcd7606fddbf113f7d35081950a65abd6ad2f7d84",
-      28_645_207,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LL]: [
-      "0x8716b9de62dbc08e5cb56b912dbfd6fd0c9d45a8",
-      28_645_207,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LT]: [
-      "0xc31c3f1735155451a36d88e0aaeaa3d7c1065a32",
-      28_645_207,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_VCA]: [
-      "0xa06b797ffa2652f7411e256d3e9d3fc44874db47",
-      28_645_207,
-    ],
-  }),
   // The actual deployment block is 697808, but the Denergy chain does not work before block 710000.
   get(chains.denergy.id, {
     [manifest.SABLIER_FACTORY_MERKLE_INSTANT]: [
@@ -389,24 +371,6 @@ export const mainnets: Sablier.EVM.Deployment[] = [
       22_280_786,
     ],
   }),
-  get(chains.sei.id, {
-    [manifest.SABLIER_FACTORY_MERKLE_INSTANT]: [
-      "0xaea21609d62d58c8775d59ed584338b24bbc6eb2",
-      170_944_331,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LL]: [
-      "0x37720179ff6b3795607f113789cd78415beda80e",
-      170_944_332,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LT]: [
-      "0x020bc6160fcaf7ebc75844d4d8f7a3b6095aac0f",
-      170_944_333,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_VCA]: [
-      "0x43da38c9a7fafe822465e023a75b85cf012b3f7a",
-      170_944_334,
-    ],
-  }),
   get(chains.sonic.id, {
     [manifest.SABLIER_FACTORY_MERKLE_INSTANT]: [
       "0xc310f89972a576c3ec510c9a3265dea01a2fecdb",
@@ -423,42 +387,6 @@ export const mainnets: Sablier.EVM.Deployment[] = [
     [manifest.SABLIER_FACTORY_MERKLE_VCA]: [
       "0xd3c8f98e6f9cac5aebd5d653e2331c1e6fdc16a9",
       48_898_083,
-    ],
-  }),
-  get(chains.unichain.id, {
-    [manifest.SABLIER_FACTORY_MERKLE_INSTANT]: [
-      "0x2f87acb56a7b1bf6ec76ac62c3880d87af025172",
-      28_491_280,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LL]: [
-      "0x1e2cc73bed5d4225b46fdaccc4e3b7aa07fb1016",
-      28_491_280,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LT]: [
-      "0xf6456cd10d3b27120d637f391743de960d819abb",
-      28_491_280,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_VCA]: [
-      "0x994ed981a908f6c8c6dc86fb56fede1444f38759",
-      28_491_280,
-    ],
-  }),
-  get(chains.xdc.id, {
-    [manifest.SABLIER_FACTORY_MERKLE_INSTANT]: [
-      "0x0543a1aa6abf1b5b69bfd159ebb4bcaaa7b27aa7",
-      94_261_051,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LL]: [
-      "0x670b50259d979854c15494476938dec79c85ba29",
-      94_261_051,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LT]: [
-      "0x075202c1224457d46d25cb481325a0218197682b",
-      94_261_051,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_VCA]: [
-      "0x49e616b0123fd05d70355c472266c647a099936e",
-      94_261_051,
     ],
   }),
   get(chains.zksync.id, {
@@ -485,24 +413,6 @@ export const mainnets: Sablier.EVM.Deployment[] = [
  * @description Testnet deployments for Airdrops v2.0
  */
 export const testnets: Sablier.EVM.Deployment[] = [
-  get(chains.arbitrumSepolia.id, {
-    [manifest.SABLIER_FACTORY_MERKLE_INSTANT]: [
-      "0xea37da106ce1ad0264b20764824baca76bb88bd0",
-      199_683_214,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LL]: [
-      "0xaaaf38c81fec5dc0b32c4b53f3aab31f37d76046",
-      199_683_218,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LT]: [
-      "0x02ab5777c9a91b2d29e215ad2b7a49332755af8f",
-      199_683_222,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_VCA]: [
-      "0x686f70dfc05a52f2842b4a7f7963b3fa0f8f9a40",
-      199_683_225,
-    ],
-  }),
   get(chains.baseSepolia.id, {
     [manifest.SABLIER_FACTORY_MERKLE_INSTANT]: [
       "0xb04a60866516e335471b801a65812c1eb02fcc75",
@@ -522,24 +432,6 @@ export const testnets: Sablier.EVM.Deployment[] = [
     ],
   }),
 
-  get(chains.optimismSepolia.id, {
-    [manifest.SABLIER_FACTORY_MERKLE_INSTANT]: [
-      "0x15917930cc30093823790c9d1f83d550c0de33d3",
-      33_715_307,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LL]: [
-      "0x5796005a94e119ff282a2783dc46eaf543e498cd",
-      33_715_308,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LT]: [
-      "0x4894387bec155e73fa0b7673c11bc7074949f2a1",
-      33_715_308,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_VCA]: [
-      "0xd3d12e4281f56fc3f97b9373d7085e694a2ec438",
-      33_715_308,
-    ],
-  }),
   get(chains.sepolia.id, {
     [manifest.SABLIER_FACTORY_MERKLE_INSTANT]: [
       "0x3633462151339dea950cBED2fd4d132Bd942b64b",

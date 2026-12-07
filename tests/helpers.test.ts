@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Protocol as EvmProtocol } from "@/src/evm/enums.js";
 import { resolveStreamId } from "@/src/helpers.js";
-import {
-  CHAIN_ID_SOLANA_DEVNET,
-  CHAIN_ID_SOLANA_MAINNET_BETA,
-} from "@/src/solana/chains/chains.js";
+import { CHAIN_ID_SOLANA_MAINNET_BETA } from "@/src/solana/chains/chains.js";
 import { Protocol as SolanaProtocol } from "@/src/solana/enums.js";
 
 describe("resolveStreamId", () => {
@@ -81,18 +78,15 @@ describe("resolveStreamId", () => {
       );
     });
 
-    it("routes to Solana implementation for devnet", () => {
-      const result = resolveStreamId({
-        alias: "LL",
-        chainId: CHAIN_ID_SOLANA_DEVNET,
-        protocol: SolanaProtocol.Lockup,
-        tokenId: 456,
-      });
-
-      // Should return Solana format with devnet chainId (same address as mainnet)
-      expect(result).toBe(
-        `4EauRKrNErKfsR4XetEZJNmvACGHbHnHV4R5dvJuqupC-${CHAIN_ID_SOLANA_DEVNET}-456`
-      );
+    it("rejects the former Solana Devnet chain ID", () => {
+      expect(() =>
+        resolveStreamId({
+          alias: "LL",
+          chainId: 900_000_020,
+          protocol: SolanaProtocol.Lockup,
+          tokenId: 456,
+        })
+      ).toThrowError(/on chain 900000020/u);
     });
 
     it("supports bigint tokenId for Solana", () => {
@@ -132,9 +126,8 @@ describe("resolveStreamId", () => {
     });
   });
 
-  describe("chain ID threshold", () => {
+  describe("chain ID routing", () => {
     it("correctly distinguishes EVM from Solana chains", () => {
-      // Regular EVM chain (< 900000000)
       const evmResult = resolveStreamId({
         alias: "LL2",
         chainId: 8453, // Base
@@ -143,7 +136,6 @@ describe("resolveStreamId", () => {
       });
       expect(evmResult).toMatch(/^0x[a-f0-9]{40}-8453-1$/u);
 
-      // Solana chain (>= 900000000)
       const solanaResult = resolveStreamId({
         alias: "LL",
         chainId: CHAIN_ID_SOLANA_MAINNET_BETA, // 900000010
@@ -196,7 +188,7 @@ describe("resolveStreamId", () => {
       expect(() =>
         resolveStreamId({
           alias: "LL",
-          chainId: CHAIN_ID_SOLANA_DEVNET,
+          chainId: CHAIN_ID_SOLANA_MAINNET_BETA,
           protocol: EvmProtocol.Legacy,
           tokenId: 1,
         })

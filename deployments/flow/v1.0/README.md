@@ -34,18 +34,6 @@ Abstract is based on zkSync and therefore requires to be deployed using
 | Via IR         | true   |
 | Zksolc         | 1.5.7  |
 
-### Tangle
-
-Due to the lack of Foundry support and for newer Solidity versions, we had to use the following settings for Tangle:
-
-| Setting        | Value  |
-| :------------- | :----- |
-| EVM            | Paris  |
-| Optimizer      | Yes    |
-| Optimizer Runs | 1000   |
-| Solc           | 0.8.20 |
-| Via IR         | true   |
-
 ### Linea
 
 Due to the lack of [EIP-3855](https://eips.ethereum.org/EIPS/eip-3855) support, we had to use the following settings for
@@ -89,7 +77,6 @@ The CREATE2 salts used during deployment:
 | Blast           | ChainID 81457, Version 1.0.0  |
 | BNB Smart Chain | ChainID 56, Version 1.0.0     |
 | Chiliz          | No Salt                       |
-| Core Dao        | ChainID 1116, Version 1.0.0   |
 | Gnosis          | ChainID 100, Version 1.0.0    |
 | Lightlink       | No Salt                       |
 | Linea           | ChainID 59144, Version 1.0.0  |
@@ -99,17 +86,11 @@ The CREATE2 salts used during deployment:
 | Optimism        | ChainID 10, Version 1.0.0     |
 | Polygon         | ChainID 137, Version 1.0.0    |
 | Scroll          | ChainID 534352, Version 1.0.0 |
-| Taiko Mainnet   | ChainID 167000, Version 1.0.0 |
-| Tangle          | No Salt                       |
 | zkSync Era      | No Salt                       |
 
 ### Testnets
 
-| Chain            | Salt                            |
-| :--------------- | :------------------------------ |
-| Arbitrum Sepolia | ChainID 421614, Version 1.0.0   |
-| Base Sepolia     | ChainID 84532, Version 1.0.0    |
-| Linea Sepolia    | No Salt                         |
-| Optimism Sepolia | ChainID 11155420, Version 1.0.0 |
-| Sepolia          | ChainID 11155111, Version 1.0.0 |
-| zkSync Sepolia   | No Salt                         |
+| Chain        | Salt                            |
+| :----------- | :------------------------------ |
+| Base Sepolia | ChainID 84532, Version 1.0.0    |
+| Sepolia      | ChainID 11155111, Version 1.0.0 |

@@ -51,7 +51,7 @@ export namespace Shared {
       defaults: string[];
       [key: string]: unknown;
     };
-    /** Used in deployment files to identify the chain, e.g., arbitrum-sepolia. */
+    /** Used in deployment files to identify the chain, e.g., base-sepolia. */
     slug: string;
   };
 

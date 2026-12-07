@@ -1,50 +1,11 @@
 import type { Sablier } from "@/src/types.js";
 
 /**
- * Solana does not have chain IDs. These are made-up numbers so that we can use the same type for EVM and Solana chains.
+ * The SDK assigns a numeric ID to Solana Mainnet Beta so that EVM and Solana chains can share the same type.
  */
 export const CHAIN_ID_SOLANA_MAINNET_BETA = 900_000_010;
-export const CHAIN_ID_SOLANA_DEVNET = 900_000_020;
 
-export const SOLANA_CHAIN_IDS = new Set([CHAIN_ID_SOLANA_MAINNET_BETA, CHAIN_ID_SOLANA_DEVNET]);
-
-export const solanaDevnet: Sablier.Solana.Chain = {
-  contracts: {},
-  id: CHAIN_ID_SOLANA_DEVNET,
-  isSupportedByUI: true,
-  isTestnet: true,
-  name: "Devnet",
-  slug: "solana-devnet",
-  blockExplorers: {
-    default: { name: "Orb", url: "https://orb.helius.dev?cluster=devnet" },
-    solanaFm: { name: "Solana FM", url: "https://solana.fm?cluster=devnet-alpha" },
-    solscan: { name: "Solscan", url: "https://solscan.io?cluster=devnet" },
-  },
-  chainlink: {
-    feed: "99B2bTijsU6f1GCT73HmdR7HCFFjGMBcPZY6jZ96ynrR",
-    program: "HEvSKofvBgfaexv23kMabbYqxasxU3mQ4ibBMEmJWHny",
-  },
-  definition: {
-    chainCode: "SOLDEV",
-    chainId: CHAIN_ID_SOLANA_DEVNET,
-    cluster: "devnet",
-  },
-  nativeCurrency: {
-    coinGeckoId: "solana",
-    decimals: 9,
-    name: "Solana",
-    symbol: "SOL",
-  },
-  rpc: {
-    defaults: ["https://api.devnet-beta.solana.com/"],
-    helius: (key) => `https://devnet.helius-rpc.com/?api-key=${key}`,
-  },
-  rpcUrls: {
-    default: {
-      http: ["https://api.devnet-beta.solana.com/"],
-    },
-  },
-} as const;
+export const SOLANA_CHAIN_IDS = new Set([CHAIN_ID_SOLANA_MAINNET_BETA]);
 
 export const solanaMainnetBeta: Sablier.Solana.Chain = {
   coinGeckoPlatformId: "solana",

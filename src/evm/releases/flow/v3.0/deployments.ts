@@ -103,14 +103,6 @@ export const mainnets: Sablier.EVM.Deployment[] = [
     [manifest.FLOW_NFT_DESCRIPTOR]: "0xAab30e5CB903f67F109aFc7102ac8ED803681EA5",
     [manifest.SABLIER_FLOW]: ["0x1598ed7ffb006a4e233268e7846faa9e17ac9c16", 65_560_367],
   }),
-  get(chains.unichain.id, {
-    [manifest.FLOW_NFT_DESCRIPTOR]: "0x89824A7e48dcf6B7AE9DeE6E566f62A5aDF037F2",
-    [manifest.SABLIER_FLOW]: ["0x12a6a5f809d451d29e4c1a6bca31b88c914100ac", 43_001_569],
-  }),
-  get(chains.xdc.id, {
-    [manifest.FLOW_NFT_DESCRIPTOR]: "0x9D3F0122b260D2218ecf681c416495882003deDd",
-    [manifest.SABLIER_FLOW]: ["0x2a89ddeafebf51cb8517da2d00df2365bf3ef49e", 100_412_971],
-  }),
   get(chains.zksync.id, {
     [manifest.FLOW_NFT_DESCRIPTOR]: "0x423C1b454250992Ede8516D36DE456F609714B53",
     [manifest.SABLIER_FLOW]: ["0xa1b75ac1e36504c93279c69c2583ff0c73eb036b", 69_118_542],
@@ -121,17 +113,9 @@ export const mainnets: Sablier.EVM.Deployment[] = [
  * @description Testnet deployments for Flow v3.0
  */
 export const testnets: Sablier.EVM.Deployment[] = [
-  get(chains.arbitrumSepolia.id, {
-    [manifest.FLOW_NFT_DESCRIPTOR]: "0x3E64A31C3974b6ae9f09a8fbc784519bF551e795",
-    [manifest.SABLIER_FLOW]: ["0x2c81c86a66c9459f461eb0c49963b9539eca87ef", 250_923_525],
-  }),
   get(chains.baseSepolia.id, {
     [manifest.FLOW_NFT_DESCRIPTOR]: "0xcb5591F6d0e0fFC03037ef7b006D1361C6D33D25",
     [manifest.SABLIER_FLOW]: ["0xc1ba5a41936aaab0ff920446db556efe17fc1c5d", 38_990_480],
-  }),
-  get(chains.optimismSepolia.id, {
-    [manifest.FLOW_NFT_DESCRIPTOR]: "0x4739327acfb56E90177d44Cb0845e759276BCA88",
-    [manifest.SABLIER_FLOW]: ["0xf1c1411b446bd630791de95b6a503871f7bbac5f", 40_973_572],
   }),
   get(chains.sepolia.id, {
     [manifest.FLOW_NFT_DESCRIPTOR]: "0xc9dBf2D207D178875b698e5f7493ce2d8BA88994",

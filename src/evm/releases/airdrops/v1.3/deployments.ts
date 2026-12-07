@@ -73,26 +73,8 @@ export const mainnets: Sablier.EVM.Deployment[] = [
   get(chains.scroll.id, {
     [manifest.SABLIER_MERKLE_FACTORY]: ["0x6dF0bfFDb106b19d1e954853f4d14003E21B7854", 13_015_821],
   }),
-  get(chains.sei.id, {
-    [manifest.SABLIER_MERKLE_FACTORY]: ["0x0171A06878F7ff81c9955DEB5641f64f520d45E5", 138_904_383],
-  }),
   get(chains.sonic.id, {
     [manifest.SABLIER_MERKLE_FACTORY]: ["0xbD73389Cbdd4f31F374F2815ecb7f9dEc0F124D3", 43_945_441],
-  }),
-  get(chains.sophon.id, {
-    [manifest.SABLIER_MERKLE_FACTORY]: ["0x9D4923e2ff0b9DAdc447A89f528760928f84D0F7", 11_290_094],
-  }),
-  get(chains.taiko.id, {
-    [manifest.SABLIER_MERKLE_FACTORY]: ["0x39D4D8C60D3596B75bc09863605BBB4dcE8243F1", 799_582],
-  }),
-  get(chains.tangle.id, {
-    [manifest.SABLIER_MERKLE_FACTORY]: ["0xd641a0E4509Cced67cC24E7BDcDe2a31b7F7cF77", 4_004_609],
-  }),
-  get(chains.unichain.id, {
-    [manifest.SABLIER_MERKLE_FACTORY]: ["0xC6fC028E988D158C52Aa2e38CDd6f969AA14bdCd", 13_885_193],
-  }),
-  get(chains.xdc.id, {
-    [manifest.SABLIER_MERKLE_FACTORY]: ["0xe41909f5623c3b78219D9a2Bb92bE95AEe5bbC30", 85_226_452],
   }),
   get(chains.zksync.id, {
     [manifest.SABLIER_MERKLE_FACTORY]: ["0x8E7E78799F8cC87d4816112A758281dabc158452", 54_755_983],
@@ -103,19 +85,10 @@ export const mainnets: Sablier.EVM.Deployment[] = [
  * @description Testnet deployments for Airdrops v1.3
  */
 export const testnets: Sablier.EVM.Deployment[] = [
-  get(chains.arbitrumSepolia.id, {
-    [manifest.SABLIER_MERKLE_FACTORY]: ["0x465E9218C1A8d36169e0c40C01b856A83CE44153", 118_530_219],
-  }),
   get(chains.baseSepolia.id, {
     [manifest.SABLIER_MERKLE_FACTORY]: ["0x6a3466398A66c7Ce801989B45C390cdC8717102D", 21_167_425],
   }),
-  get(chains.lineaSepolia.id, {
-    [manifest.SABLIER_MERKLE_FACTORY]: ["0x5ADE5DF4FB42e353223DFF677cbfec812c6C4Da7", 8_629_928],
-  }),
 
-  get(chains.optimismSepolia.id, {
-    [manifest.SABLIER_MERKLE_FACTORY]: ["0x2934A7aDDC3000D1625eD1E8D21C070a89073702", 23_108_917],
-  }),
   get(chains.sepolia.id, {
     [manifest.SABLIER_MERKLE_FACTORY]: ["0xf642751d1271c88bBb8786067de808B32a016Fd4", 7_596_143],
   }),

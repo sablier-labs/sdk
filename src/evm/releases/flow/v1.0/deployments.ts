@@ -47,10 +47,6 @@ export const mainnets: Sablier.EVM.Deployment[] = [
     [manifest.FLOW_NFT_DESCRIPTOR]: "0x3D664B2Da905DDD0Db931982FD9a759ea950D6e1",
     [manifest.SABLIER_FLOW]: ["0x9EfC8663cAB0e2d97ad17C9fbfc8392445517E94", 19_125_673],
   }),
-  get(chains.coreDao.id, {
-    [manifest.FLOW_NFT_DESCRIPTOR]: "0xbfaa055ecfe503e1323dc9fc26b7d3aa3bf54364",
-    [manifest.SABLIER_FLOW]: ["0x447c6ea25540611541ff98fc677ca865f4e92450", 20_009_229],
-  }),
   get(chains.gnosis.id, {
     [manifest.FLOW_NFT_DESCRIPTOR]: "0xc07c1128c19c2bf303b68ae061eff5293927630e",
     [manifest.SABLIER_FLOW]: ["0x5515f774a4db42820802333ba575f68a6e85bd13", 37_356_094],
@@ -87,14 +83,6 @@ export const mainnets: Sablier.EVM.Deployment[] = [
     [manifest.FLOW_NFT_DESCRIPTOR]: "0x57fd892b3dc20eadb83cd8fb0240a87960046daa",
     [manifest.SABLIER_FLOW]: ["0x66826f53bffeaab71adc7fe1a77e86f8268848d8", 11_643_209],
   }),
-  get(chains.taiko.id, {
-    [manifest.FLOW_NFT_DESCRIPTOR]: "0xe790b6178612eeba6faeec16a2e1354c872f8bde",
-    [manifest.SABLIER_FLOW]: ["0x3d303e4c61285f87da9f61aaadc8c89b7d55dfa2", 638_376],
-  }),
-  get(chains.tangle.id, {
-    [manifest.FLOW_NFT_DESCRIPTOR]: "0x2De92156000269fa2fde7544F10f01E8cBC80fFa",
-    [manifest.SABLIER_FLOW]: ["0xCff4a803b0Bf55dD1BE38Fb96088478F3D2eeCF2", 3_296_266],
-  }),
   get(chains.zksync.id, {
     [manifest.FLOW_NFT_DESCRIPTOR]: "0x01C40608f2822816cF25a0a911c1df330487ba62",
     [manifest.SABLIER_FLOW]: ["0x015899a075B7C181e357Cd0ed000683DBB4F1FcE", 50_572_220],
@@ -105,30 +93,13 @@ export const mainnets: Sablier.EVM.Deployment[] = [
  * @description Testnet deployments for Flow v1.0
  */
 export const testnets: Sablier.EVM.Deployment[] = [
-  get(chains.arbitrumSepolia.id, {
-    [manifest.FLOW_NFT_DESCRIPTOR]: "0x9a08e6ae67c28002ee2c7cff9badecd33ae2151c",
-    [manifest.SABLIER_FLOW]: ["0x781b3b2527f2a0a1e6b429161f2717a8a28b9f46", 103_460_016],
-  }),
   get(chains.baseSepolia.id, {
     [manifest.FLOW_NFT_DESCRIPTOR]: "0x168ad0b246f604bc70bef87ecde585c3f1d49617",
     [manifest.SABLIER_FLOW]: ["0xd5f78708d83ac2bc8734a8cdf2d112c1bb3b62a2", 18_780_695],
   }),
 
-  get(chains.lineaSepolia.id, {
-    [manifest.FLOW_NFT_DESCRIPTOR]: "0xcd8871a22640c57ba36984fb57e9c794f5df7f40",
-    [manifest.SABLIER_FLOW]: ["0xb0255ed1ee5c01dfe865c1b21bbf56a80f9ae739", 6_731_428],
-  }),
-
-  get(chains.optimismSepolia.id, {
-    [manifest.FLOW_NFT_DESCRIPTOR]: "0x28401987a23ed9b8926b07f3b6855222a70c2128",
-    [manifest.SABLIER_FLOW]: ["0x417db0f2bd020fc4d6bccea6b2bb6be0c541862e", 20_763_576],
-  }),
   get(chains.sepolia.id, {
     [manifest.FLOW_NFT_DESCRIPTOR]: "0xbc4da2fbdfe5c5eaa11bd0e282201e2abf40b1ee",
     [manifest.SABLIER_FLOW]: ["0x5ae8c13f6ae094887322012425b34b0919097d8a", 7_210_716],
-  }),
-  get(chains.zksyncSepolia.id, {
-    [manifest.FLOW_NFT_DESCRIPTOR]: "0x900277DBB45a04eB79028b3A44c650Ac81Ca86c4",
-    [manifest.SABLIER_FLOW]: ["0x8e70296F8972eBE94d885B1Caf94Da4836976140", 4_276_904],
   }),
 ];

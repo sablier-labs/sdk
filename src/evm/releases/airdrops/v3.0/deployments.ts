@@ -475,50 +475,6 @@ export const mainnets: Sablier.EVM.Deployment[] = [
       65_573_776,
     ],
   }),
-  get(chains.unichain.id, {
-    [manifest.SABLIER_FACTORY_MERKLE_EXECUTE]: [
-      "0xbC7D4Fe222Ee68BD63e8b65C3e9c9B4B61Cf56d2",
-      43_017_515,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_INSTANT]: [
-      "0xb69510A4505f654412030A7D16ba164C72f653c5",
-      43_017_515,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LL]: [
-      "0x2b76DF77Cd627603B108E4D017d0A22f379b5AEd",
-      43_017_515,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LT]: [
-      "0x5f264f649b51742201fe14164C088249DD10D208",
-      43_017_515,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_VCA]: [
-      "0x3358471Ee9A7C7ddd115eD7800CA8D6b1dd5A5F8",
-      43_017_515,
-    ],
-  }),
-  get(chains.xdc.id, {
-    [manifest.SABLIER_FACTORY_MERKLE_EXECUTE]: [
-      "0x1844A37e5D4C7e00B4f91DB41A78aeaF6A5B9CA8",
-      100_419_033,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_INSTANT]: [
-      "0x9CFA27760D3aE595e6829AaA11f31b16b04fdf1d",
-      100_419_033,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LL]: [
-      "0x65Bc0c39A6F33F7093555c24bb358Dc0ABd6eCa2",
-      100_419_033,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LT]: [
-      "0xD5286D2cA959Bd75CFF66CD1aeDb76F2B61EEc29",
-      100_419_033,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_VCA]: [
-      "0x6F5E5f039FA2446C58Ec514c0C18E0C2Cbd7059E",
-      100_419_033,
-    ],
-  }),
   get(chains.zksync.id, {
     [manifest.SABLIER_FACTORY_MERKLE_EXECUTE]: [
       "0x886E737c9Ad626f007a570D5866E3F7a9bA785a0",
@@ -547,28 +503,6 @@ export const mainnets: Sablier.EVM.Deployment[] = [
  * @description Testnet deployments for Airdrops v3.0
  */
 export const testnets: Sablier.EVM.Deployment[] = [
-  get(chains.arbitrumSepolia.id, {
-    [manifest.SABLIER_FACTORY_MERKLE_EXECUTE]: [
-      "0xdE22693D3E51188A71F081E3eA3C9705C667F125",
-      251_012_461,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_INSTANT]: [
-      "0x0bbd202049835E9179BBE3c16d65E5b7CE0b6B19",
-      251_012_482,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LL]: [
-      "0x4fAc09B6cc545646e2840F14d5BcC68C9DB6A5f9",
-      251_012_495,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LT]: [
-      "0x18385F06f053899CaE3C66F68135435eA3607bEb",
-      251_012_510,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_VCA]: [
-      "0xed41ca6Ee2B0f3C4E5A32d5daB2051C47349add6",
-      251_012_523,
-    ],
-  }),
   get(chains.baseSepolia.id, {
     [manifest.SABLIER_FACTORY_MERKLE_EXECUTE]: [
       "0xb15286F3CD1CC3003637fEB187EbB8b9702Ed707",
@@ -589,28 +523,6 @@ export const testnets: Sablier.EVM.Deployment[] = [
     [manifest.SABLIER_FACTORY_MERKLE_VCA]: [
       "0x13CBF2aC8EE2321a2e0F4DDFFDD0A2D7167967a7",
       39_001_920,
-    ],
-  }),
-  get(chains.optimismSepolia.id, {
-    [manifest.SABLIER_FACTORY_MERKLE_EXECUTE]: [
-      "0xF330b56C17eC43071058700E65adB2874f661050",
-      40_984_813,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_INSTANT]: [
-      "0x6b2d32f2844632b6910C32e1FC8eAA2b902525fE",
-      40_984_813,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LL]: [
-      "0xca6BCdce07A2cc7f2eDAc34CC18CF2cE42F635D7",
-      40_984_814,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LT]: [
-      "0x0F40cB83423faCd072855ED54368B765C5121693",
-      40_984_814,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_VCA]: [
-      "0x56f5105cF557FEDb3078740E7d4B30e645e993EA",
-      40_984_815,
     ],
   }),
   get(chains.sepolia.id, {

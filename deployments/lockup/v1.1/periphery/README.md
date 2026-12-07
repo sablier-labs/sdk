@@ -41,10 +41,9 @@ The CREATE2 salts used during deployment:
 
 ### Testnets
 
-| Chain            | Salt                            |
-| :--------------- | :------------------------------ |
-| Arbitrum Sepolia | ChainID 421614, Version 1.1.0   |
-| Sepolia          | ChainID 11155111, Version 1.1.0 |
+| Chain   | Salt                            |
+| :------ | :------------------------------ |
+| Sepolia | ChainID 11155111, Version 1.1.0 |
 
 # v1.1.1
 
@@ -80,14 +79,10 @@ The CREATE2 salts used during deployment:
 | :-------- | :--------------------------- |
 | Avalanche | ChainID 43114, Version 1.1.0 |
 | LightLink | ChainID 1890, Version 1.1.0  |
-| Taiko     | No salt                      |
 | zkSync    | No salt                      |
 
 ### Testnets
 
-| Chain            | Salt                            |
-| :--------------- | :------------------------------ |
-| Base Sepolia     | ChainID 84532, Version 1.1.1    |
-| Optimism Sepolia | ChainID 11155420, Version 1.1.0 |
-
-**Note:** we have accidentally set the version to "1.1.0" in the Salt. It should have been "v1.1.1".
+| Chain        | Salt                         |
+| :----------- | :--------------------------- |
+| Base Sepolia | ChainID 84532, Version 1.1.1 |

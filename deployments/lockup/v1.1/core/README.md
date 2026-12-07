@@ -42,10 +42,9 @@ The CREATE2 salts used during deployment:
 
 ### Testnets
 
-| Chain            | Salt                            |
-| :--------------- | :------------------------------ |
-| Arbitrum Sepolia | ChainID 421614, Version 1.1.1   |
-| Sepolia          | ChainID 11155111, Version 1.1.1 |
+| Chain   | Salt                            |
+| :------ | :------------------------------ |
+| Sepolia | ChainID 11155111, Version 1.1.1 |
 
 # v1.1.2
 
@@ -89,17 +88,14 @@ The CREATE2 salts used during deployment:
 | Optimism        | ChainID 10, Version 1.1.2                |
 | Polygon         | ChainID $POLYGON_CHAIN_ID, Version 1.1.2 |
 | Scroll          | ChainID 534352, Version 1.1.2            |
-| Taiko           | No salt                                  |
 | zkSync          | No salt                                  |
 
 ### Testnets
 
-| Chain            | Salt                                              |
-| :--------------- | :------------------------------------------------ |
-| Arbitrum Sepolia | ChainID $ARBITRUM_SEPOLIA_CHAIN_ID, Version 1.1.2 |
-| Base Sepolia     | ChainID 84532, Version 1.1.2                      |
-| Optimism Sepolia | ChainID 11155420, Version 1.1.2                   |
-| Sepolia          | ChainID 11155111, Version 1.1.2                   |
+| Chain        | Salt                            |
+| :----------- | :------------------------------ |
+| Base Sepolia | ChainID 84532, Version 1.1.2    |
+| Sepolia      | ChainID 11155111, Version 1.1.2 |
 
 The chain ids should have all been numerical values, but we have accidentally used the literal strings (e.g.
 `$GNOSIS_CHAIN_ID`) instead. The CREATE2 salts do not affect the behavior of the contracts, so this is not a problem.

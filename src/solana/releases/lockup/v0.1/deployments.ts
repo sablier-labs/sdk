@@ -23,12 +23,3 @@ export const mainnets: Sablier.Solana.Deployment[] = [
     [manifest.SABLIER_LOCKUP_LINEAR]: ["4EauRKrNErKfsR4XetEZJNmvACGHbHnHV4R5dvJuqupC", 365_675_725],
   }),
 ];
-
-/**
- * @description Testnet deployments for Lockup v0.1
- */
-export const testnets: Sablier.Solana.Deployment[] = [
-  get(chains.solanaDevnet.id, {
-    [manifest.SABLIER_LOCKUP_LINEAR]: ["4EauRKrNErKfsR4XetEZJNmvACGHbHnHV4R5dvJuqupC", 408_019_064],
-  }),
-];
