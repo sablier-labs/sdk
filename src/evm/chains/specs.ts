@@ -606,6 +606,9 @@ export const chainSpecs = {
         default: { name: "Explorer", url: "https://sophscan.xyz" },
       },
     },
+    rpc: {
+      routemesh: false,
+    },
   },
   /* -------------------------------------------------------------------------- */
   /*                                    TAIKO                                   */
