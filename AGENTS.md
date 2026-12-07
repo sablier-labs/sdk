@@ -199,9 +199,14 @@ import { contracts } from "sablier/evm/contracts"; // Contracts only
 1. Remove the spec and import from `src/evm/chains/specs.ts` and the export from `src/evm/chains/chains.ts`.
 2. Remove its `get(chains.<chain>.id, …)` entries from every `src/evm/releases/*/*/deployments.ts` and
    `src/evm/comptroller/deployments.ts`.
-3. Delete its `deployments/**/broadcasts/<slug>.json` artifacts and its rows in `deployments/*/*/README.md`.
+3. Delete its `deployments/**/broadcasts/<slug>.json` files and `deployments/**/broadcasts-zk/<slug>/` directories.
+   Remove its entries from the corresponding deployment READMEs.
 4. Remove its test fixtures, e.g. `tests/evm/helpers/missing.ts` and `tests/evm/cron/coingecko.test.ts`.
 5. Follow the versioning rule in [Releases](#releases).
+
+For UI-based delistings, compare EVM chain IDs with `core/isomorphic/chains/registry.ts` in the UI repository. Check
+SolSab's configured cluster separately. For a Solana delisting, update the chain definitions, queries, and program
+deployments under `src/solana/`. Check the published `@sablier/indexers` package for imports of removed chains.
 
 **New shape:**
 
