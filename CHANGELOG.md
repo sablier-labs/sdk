@@ -10,6 +10,7 @@ The format is based on [Common Changelog](https://common-changelog.org/).
 > did not always follow Semantic Versioning. Starting with v4.2.0, removing a chain is not considered a breaking change,
 > since networks can shut down outside our control.
 
+[4.3.0]: https://github.com/sablier-labs/sdk/releases/tag/v4.3.0
 [4.2.3]: https://github.com/sablier-labs/sdk/releases/tag/v4.2.3
 [4.2.2]: https://github.com/sablier-labs/sdk/releases/tag/v4.2.2
 [4.2.1]: https://github.com/sablier-labs/sdk/releases/tag/v4.2.1
@@ -72,6 +73,15 @@ The format is based on [Common Changelog](https://common-changelog.org/).
 [ab63832]: https://github.com/sablier-labs/sdk/commit/ab63832
 [e364503]: https://github.com/sablier-labs/sdk/commit/e364503
 [f8ed660]: https://github.com/sablier-labs/sdk/commit/f8ed660
+
+## [4.3.0] - 2026-12-07
+
+### Removed
+
+- Remove chain exports and deployment records for networks outside the Sablier UI registry. The affected EVM mainnets
+  are Core DAO, Ronin, Sei, Sophon, Taiko, Tangle, Unichain, and XDC. The affected test networks are Arbitrum Sepolia,
+  Linea Sepolia, OP Sepolia, ZKsync Sepolia, and Solana Devnet. Use `sablier@4.2.3` for historical lookups on these
+  networks. ([`cb56bf8`](https://github.com/sablier-labs/sdk/commit/cb56bf8))
 
 ## [4.2.3] - 2026-11-16
 
