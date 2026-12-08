@@ -19,7 +19,7 @@ jq := require("jq")
 # ---------------------------------------------------------------------------- #
 
 # Default recipe
-default:
+@default:
     just --list
 
 # Clean the dist directory
