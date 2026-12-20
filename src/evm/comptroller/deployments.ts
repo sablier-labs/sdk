@@ -46,9 +46,6 @@ const mainnets = [
   get(chains.berachain.id, {
     [manifest.SABLIER_COMPTROLLER]: [DEFAULT_ADDRESS, 10_905_957],
   }),
-  get(chains.blast.id, {
-    [manifest.SABLIER_COMPTROLLER]: [DEFAULT_ADDRESS, 24_955_461],
-  }),
   get(chains.bsc.id, {
     [manifest.SABLIER_COMPTROLLER]: [DEFAULT_ADDRESS, 62_296_036],
   }),

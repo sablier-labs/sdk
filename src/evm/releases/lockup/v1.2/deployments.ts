@@ -121,30 +121,6 @@ export const mainnets: Sablier.EVM.Deployment.LockupV1[] = [
       ],
     },
   }),
-  get(chains.blast.id, {
-    core: {
-      [manifest.core.SABLIER_V2_LOCKUP_DYNAMIC]: [
-        "0xA705DE617673e2Fe63a4Ea0E58c26897601D32A5",
-        5_689_100,
-      ],
-      [manifest.core.SABLIER_V2_LOCKUP_LINEAR]: [
-        "0x9b1468d29b4A5869f00c92517c57f8656E928B93",
-        5_689_100,
-      ],
-      [manifest.core.SABLIER_V2_LOCKUP_TRANCHED]: [
-        "0x91FB72e5297e2728c10FDe73BdE74A4888A68570",
-        5_689_101,
-      ],
-      [manifest.core.SABLIER_V2_NFT_DESCRIPTOR]: "0x5f111b49f8f8bdb4A6001701E0D330fF52D6B370",
-    },
-    periphery: {
-      [manifest.periphery.SABLIER_V2_BATCH_LOCKUP]: "0xdc988d7AD6F186ea4a236f3E61A45a7851edF84E",
-      [manifest.periphery.SABLIER_V2_MERKLE_LOCKUP_FACTORY]: [
-        "0x3aBCDDa756d069Cf3c7a17410602343966EAFf27",
-        5_689_067,
-      ],
-    },
-  }),
   get(chains.bsc.id, {
     core: {
       [manifest.core.SABLIER_V2_LOCKUP_DYNAMIC]: [

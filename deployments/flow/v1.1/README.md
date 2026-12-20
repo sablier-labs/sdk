@@ -39,7 +39,6 @@ opcode:
 | Avalanche       | ChainID 43114, Version 1.1.0  |
 | Base            | ChainID 8453, Version 1.1.0   |
 | Berachain       | ChainID 80094, Version 1.1.0  |
-| Blast           | ChainID 81457, Version 1.1.0  |
 | BNB Smart Chain | ChainID 56, Version 1.1.0     |
 | Chiliz          | No Salt                       |
 | Gnosis          | ChainID 100, Version 1.1.0    |

@@ -5,7 +5,6 @@ import {
   base as _base,
   baseSepolia as _baseSepolia,
   berachain as _berachain,
-  blast as _blast,
   bsc as _bsc,
   chiliz as _chiliz,
   gnosis as _gnosis,
@@ -141,24 +140,6 @@ export const chainSpecs = {
     },
     rpc: {
       alchemy: "berachain-mainnet",
-    },
-  },
-  /* -------------------------------------------------------------------------- */
-  /*                                   BLAST                                   */
-  /* -------------------------------------------------------------------------- */
-  blast: {
-    base: _blast,
-    meta: {
-      coinGeckoPlatformId: "blast",
-    },
-    nativeCurrency: {
-      coinGeckoId: COIN_GECKO.eth,
-      wrapperContract: "0x4300000000000000000000000000000000000004",
-    },
-    rpc: {
-      alchemy: "blast-mainnet",
-      infura: "blast-mainnet",
-      routemesh: false,
     },
   },
   /* -------------------------------------------------------------------------- */

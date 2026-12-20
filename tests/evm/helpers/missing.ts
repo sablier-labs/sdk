@@ -28,7 +28,6 @@ const MISSING_LOCKUP: VersionMap = {
       lockupV1_1.core.SABLIER_V2_NFT_DESCRIPTOR,
     ],
     [chains.base.id]: [lockupV1_1.core.SABLIER_V2_NFT_DESCRIPTOR],
-    [chains.blast.id]: [...Object.values(lockupV1_1.core)],
     [chains.bsc.id]: [lockupV1_1.core.SABLIER_V2_NFT_DESCRIPTOR],
     [chains.gnosis.id]: [
       lockupV1_1.core.SABLIER_V2_LOCKUP_LINEAR,

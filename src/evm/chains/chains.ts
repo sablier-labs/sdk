@@ -14,8 +14,6 @@ export const {
   base,
   baseSepolia,
   berachain,
-  blast,
-
   bsc,
   gnosis,
   hyperevm,

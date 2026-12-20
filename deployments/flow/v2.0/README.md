@@ -38,7 +38,6 @@ All contracts are deployed using Foundry's `CREATE2` factory. The following salt
 | Avalanche       | ChainID 43114, Version 2.0.0  |
 | Base            | ChainID 8453, Version 2.0.0   |
 | Berachain       | ChainID 80094, Version 2.0.0  |
-| Blast           | ChainID 81457, Version 2.0.0  |
 | BNB Smart Chain | ChainID 56, Version 2.0.0     |
 | Chiliz          | ChainID 88888, Version 2.0.0  |
 | Denergy         | No Salt                       |

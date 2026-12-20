@@ -109,24 +109,6 @@ export const mainnets: Sablier.EVM.Deployment[] = [
       11_163_598,
     ],
   }),
-  get(chains.blast.id, {
-    [manifest.SABLIER_FACTORY_MERKLE_INSTANT]: [
-      "0xc880032820f62d3fbc48bc56890ee774c3741b69",
-      25_213_122,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LL]: [
-      "0x51ab2f957e353b96ac631da75941cd18ce57900a",
-      25_213_122,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_LT]: [
-      "0x8cd6cd223305ddb28432ce0f6bb129561a7e46af",
-      25_213_123,
-    ],
-    [manifest.SABLIER_FACTORY_MERKLE_VCA]: [
-      "0xa6e02ee60c7b7ee3e1806914f99f53551b3c9789",
-      25_213_123,
-    ],
-  }),
   get(chains.bsc.id, {
     [manifest.SABLIER_FACTORY_MERKLE_INSTANT]: [
       "0xd3195b706056349e8b371150220bf95cc6fb098b",

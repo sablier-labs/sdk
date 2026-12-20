@@ -74,6 +74,13 @@ The format is based on [Common Changelog](https://common-changelog.org/).
 [e364503]: https://github.com/sablier-labs/sdk/commit/e364503
 [f8ed660]: https://github.com/sablier-labs/sdk/commit/f8ed660
 
+## Unreleased
+
+### Removed
+
+- Remove the Blast chain export and deployment records after the network shut down. Use `sablier@4.3.0` for historical
+  lookups on Blast (chain ID 81457).
+
 ## [4.3.0] - 2026-12-07
 
 ### Removed

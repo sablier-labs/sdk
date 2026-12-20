@@ -83,7 +83,6 @@ const COINGECKO_PLATFORM_IDS = {
   base: "Base",
   berachain: "Berachain",
   "binance-smart-chain": "BNB Chain",
-  blast: "Blast",
   chiliz: "Chiliz",
   ethereum: "Ethereum",
   hyperevm: "HyperEVM",

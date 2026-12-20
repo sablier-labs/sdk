@@ -39,10 +39,6 @@ export const mainnets: Sablier.EVM.Deployment[] = [
     [manifest.FLOW_NFT_DESCRIPTOR]: "0x581250eE4311F7Dc1afCF965cF8024004B423e9E",
     [manifest.SABLIER_FLOW]: ["0xA031544946ED769377128fBD961c9d621c4b4179", 780_382],
   }),
-  get(chains.blast.id, {
-    [manifest.FLOW_NFT_DESCRIPTOR]: "0x92f1dB592C771D9Ec7708abFEe79771AbC1b4fAd",
-    [manifest.SABLIER_FLOW]: ["0x16b50eb5eAeF0366f1A4da594e2A8c8943A297e0", 14_596_787],
-  }),
   get(chains.bsc.id, {
     [manifest.FLOW_NFT_DESCRIPTOR]: "0xAE557c04B46d47Ecac24edA63F22cabB4571Da61",
     [manifest.SABLIER_FLOW]: ["0x4C4610aF3f3861EC99b6F6F8066C03E4C3a0E023", 46_140_698],
