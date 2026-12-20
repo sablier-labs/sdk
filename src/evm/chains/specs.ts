@@ -158,6 +158,7 @@ export const chainSpecs = {
     rpc: {
       alchemy: "blast-mainnet",
       infura: "blast-mainnet",
+      routemesh: false,
     },
   },
   /* -------------------------------------------------------------------------- */
