@@ -128,7 +128,7 @@ describe("Validate CoinGecko IDs", () => {
   }
 
   for (const [coinId, symbol] of Object.entries(COINGECKO_IDS)) {
-    it.effect(`${symbol}: ${coinId}`, () =>
+    it.live(`${symbol}: ${coinId}`, () =>
       Effect.gen(function* () {
         const result = yield* validateCoinGeckoId(coinId);
         expect(result).toMatchObject({
@@ -146,7 +146,7 @@ describe("Validate CoinGecko Platform IDs", () => {
     return;
   }
 
-  it.effect("all platform IDs exist in CoinGecko asset_platforms", () =>
+  it.live("all platform IDs exist in CoinGecko asset_platforms", () =>
     Effect.gen(function* () {
       const platforms = yield* fetchAssetPlatforms();
 

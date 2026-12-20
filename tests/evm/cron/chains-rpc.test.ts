@@ -52,7 +52,7 @@ describe("Ping JSON-RPC server", () => {
   for (const chain of Object.values(chains)) {
     const rpcUrl = chain.rpc.routemesh?.(ROUTEMESH_API_KEY);
 
-    it.effect.skipIf(!rpcUrl)(`${chain.name} (ID: ${chain.id})`, () =>
+    it.live.skipIf(!rpcUrl)(`${chain.name} (ID: ${chain.id})`, () =>
       Effect.gen(function* () {
         const result = yield* pingRpcServer(rpcUrl!);
         expect(result).toMatchObject({
