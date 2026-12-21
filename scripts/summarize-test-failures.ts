@@ -1,123 +1,63 @@
-#!/usr/bin/env bun
+import { appendFileSync } from "node:fs";
+import type { Reporter, TestRunEndReason } from "vitest/node";
 
-/**
- * Summarizes test failures from vitest JSON output for GitHub Actions.
- * Creates a clean markdown table showing unique failures instead of repeated retry errors.
- */
-
-import { appendFileSync, existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
-
-const ERROR_PREFIX_REGEX = /^.*?Error:\s*/u;
-
-type VitestResult = {
-  testResults: Array<{
-    name: string;
-    assertionResults: Array<{
-      ancestorTitles: string[];
-      title: string;
-      status: "passed" | "failed" | "skipped";
-      failureMessages: string[];
-      retryReasons?: string[];
-    }>;
-  }>;
-};
-
-type FailureSummary = {
-  fullName: string;
-  shortError: string;
-  retryCount: number;
-};
-
-function extractFirstErrorLine(errorMessage: string): string {
-  // Extract the most relevant error line
-  const lines = errorMessage.split("\n");
-
-  // Look for "expected X to equal Y" pattern
-  const expectedLine = lines.find(
-    (line) => line.includes("expected") && (line.includes("equal") || line.includes("deeply equal"))
-  );
-  if (expectedLine) {
-    return expectedLine.trim();
-  }
-
-  // Look for Error: messages
-  const errorLine = lines.find(
-    (line) => line.includes("Error:") || line.includes("AssertionError:")
-  );
-  if (errorLine) {
-    return errorLine.replace(ERROR_PREFIX_REGEX, "").trim();
-  }
-
-  // Fall back to first non-empty line
-  return lines.find((line) => line.trim())?.trim() || "Unknown error";
+function failureRow(name: string, message?: string, retries?: number): string {
+  const title = name.replaceAll("\n", " ").replaceAll("|", "\\|");
+  const error = message?.trim().split("\n", 1)[0].slice(0, 100) || "Unknown error";
+  return `| ${title} | ${error.replaceAll("|", "\\|")} | ${retries ?? "—"} |`;
 }
 
-function summarizeFailures(): FailureSummary[] {
-  const resultsPath = resolve(process.cwd(), "test-results.json");
-
-  if (!existsSync(resultsPath)) {
-    console.error("❌ No test-results.json found");
-    return [];
+function generateMarkdown(rows: string[], reason: TestRunEndReason): string {
+  if (reason === "interrupted") {
+    return "## ❌ Test run interrupted\n";
+  }
+  if (rows.length === 0) {
+    return reason === "passed" ? "## ✅ All tests passed!\n" : "## ❌ Test run failed\n";
   }
 
-  const results: VitestResult = JSON.parse(readFileSync(resultsPath, "utf8"));
-  const failureMap = new Map<string, FailureSummary>();
+  return [
+    `## ❌ Test Failures (${rows.length})`,
+    "",
+    "| Test | Error | Retries |",
+    "|------|-------|:-------:|",
+    ...rows,
+    "",
+  ].join("\n");
+}
 
-  for (const testFile of results.testResults) {
-    for (const test of testFile.assertionResults) {
-      if (test.status === "failed") {
-        const fullName = [...test.ancestorTitles, test.title].join(" > ");
-        const retryCount = (test.retryReasons?.length || 0) + 1; // +1 for initial attempt
+// Vitest's JSON report omits retry counts and can substitute stack traces for error messages.
+export const failureSummaryReporter = {
+  onTestRunEnd(modules, unhandledErrors, reason) {
+    const rows: string[] = [];
+    for (const testModule of modules) {
+      for (const test of testModule.children.allTests("failed")) {
+        rows.push(
+          failureRow(
+            test.fullName,
+            test.result().errors?.[0]?.message,
+            test.diagnostic()?.retryCount
+          )
+        );
+      }
 
-        if (!failureMap.has(fullName)) {
-          const firstError = test.failureMessages[0] || "Unknown error";
-          failureMap.set(fullName, {
-            fullName,
-            retryCount,
-            shortError: extractFirstErrorLine(firstError),
-          });
+      for (const error of testModule.errors()) {
+        rows.push(failureRow(testModule.relativeModuleId, error.message));
+      }
+      for (const suite of testModule.children.allSuites()) {
+        for (const error of suite.errors()) {
+          rows.push(failureRow(suite.fullName, error.message));
         }
       }
     }
-  }
+    for (const error of unhandledErrors) {
+      rows.push(failureRow("Unhandled error", error.message));
+    }
 
-  return Array.from(failureMap.values());
-}
-
-function generateMarkdownTable(failures: FailureSummary[]): string {
-  if (failures.length === 0) {
-    return "## ✅ All tests passed!\n";
-  }
-
-  let markdown = `## ❌ Test Failures (${failures.length} unique)\n\n`;
-  markdown += "| Test | Error | Retries |\n";
-  markdown += "|------|-------|:-------:|\n";
-
-  for (const failure of failures) {
-    const testName = failure.fullName.replace(/\|/gu, "\\|"); // Escape pipes
-    const error = failure.shortError.replace(/\|/gu, "\\|").slice(0, 100); // Limit length
-    markdown += `| ${testName} | ${error} | ${failure.retryCount} |\n`;
-  }
-
-  return markdown;
-}
-
-function main() {
-  const failures = summarizeFailures();
-  const markdown = generateMarkdownTable(failures);
-
-  // Always log to console so failures are visible in CI logs.
-  console.log(markdown);
-
-  // Append to GitHub step summary when running in Actions.
-  const summaryPath = process.env.GITHUB_STEP_SUMMARY;
-  if (summaryPath) {
-    appendFileSync(summaryPath, `${markdown}\n`);
-  }
-
-  // Exit with code 1 if there were failures (to fail the job)
-  process.exit(failures.length > 0 ? 1 : 0);
-}
-
-main();
+    const markdown = generateMarkdown(rows, reason);
+    console.log(markdown);
+    const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+    if (summaryPath) {
+      appendFileSync(summaryPath, `${markdown}\n`);
+    }
+  },
+} satisfies Reporter;

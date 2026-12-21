@@ -1,4 +1,5 @@
 import { defineConfig } from "vitest/config";
+import { failureSummaryReporter } from "./scripts/summarize-test-failures.js";
 
 const CI = Boolean(process.env.CI);
 const VITE_CRON_TESTS = Boolean(process.env.VITE_CRON_TESTS);
@@ -32,10 +33,12 @@ function getTimeout() {
 }
 
 function getReporters() {
-  if (CI) {
-    return ["default", "github-actions", "json"];
+  if (!CI) {
+    return ["default"];
   }
-  return ["default"];
+
+  const reporters = ["default", "github-actions", "json"];
+  return VITE_CRON_TESTS ? [...reporters, failureSummaryReporter] : reporters;
 }
 
 export default defineConfig({

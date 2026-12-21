@@ -20,14 +20,8 @@ jobs:
         run: just full-check
 
       - name: Run the tests
-        id: tests
-        continue-on-error: true
         env:
           VITE_CRON_TESTS: true
           VITE_ETHERSCAN_API_KEY: ${{ secrets.VITE_ETHERSCAN_API_KEY }}
           VITE_ROUTEMESH_API_KEY: ${{ secrets.VITE_ROUTEMESH_API_KEY }}
         run: just test
-
-      - name: Generate test summary
-        if: always()
-        run: bun run ./scripts/summarize-test-failures.ts
