@@ -10,6 +10,7 @@ The format is based on [Common Changelog](https://common-changelog.org/).
 > did not always follow Semantic Versioning. Starting with v4.2.0, removing a chain is not considered a breaking change,
 > since networks can shut down outside our control.
 
+[4.4.0]: https://github.com/sablier-labs/sdk/releases/tag/v4.4.0
 [4.3.0]: https://github.com/sablier-labs/sdk/releases/tag/v4.3.0
 [4.2.3]: https://github.com/sablier-labs/sdk/releases/tag/v4.2.3
 [4.2.2]: https://github.com/sablier-labs/sdk/releases/tag/v4.2.2
@@ -74,12 +75,12 @@ The format is based on [Common Changelog](https://common-changelog.org/).
 [e364503]: https://github.com/sablier-labs/sdk/commit/e364503
 [f8ed660]: https://github.com/sablier-labs/sdk/commit/f8ed660
 
-## Unreleased
+## [4.4.0] - 2026-12-21
 
 ### Removed
 
 - Remove the Blast chain export and deployment records after the network shut down. Use `sablier@4.3.0` for historical
-  lookups on Blast (chain ID 81457).
+  lookups on Blast (chain ID 81457). ([`22df86b`](https://github.com/sablier-labs/sdk/commit/22df86b))
 
 ## [4.3.0] - 2026-12-07
 
