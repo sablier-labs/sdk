@@ -75,7 +75,7 @@ bunx tsx cli print  # Print deployment info
 
 - **Local**: 10s timeout, no retries
 - **CI**: 60s timeout, 10 retries for flaky RPC calls
-- **Cron tests**: Separate suite in `tests/cron/` for scheduled CI runs
+- **Cron tests**: Separate suite in `tests/evm/cron/` for scheduled CI runs
 
 **Effect-based tests:** Any test file that uses `Effect.gen` (typically ones calling external services via
 `@effect/platform`'s `HttpClient`) imports `describe`/`it`/`expect`/etc. from `@effect/vitest` instead of `vitest`
@@ -91,7 +91,8 @@ enforce peer ranges, so no override is needed.
 just test tests/shapes.test.ts
 ```
 
-Skip `tests/cron/` locally—these test external services and run on CI schedule.
+Skip `tests/evm/cron/` locally. CI runs these tests against external services. Use `it.live` for HTTP tests that wait
+between retries. The default `it.effect` test clock only advances when the test advances it.
 
 ## Build System
 
