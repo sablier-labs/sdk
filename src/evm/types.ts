@@ -50,7 +50,7 @@ export namespace EVM {
     };
   };
 
-  /** @internal */
+  /** Map of contract names to their addresses, optionally paired with the deployment block. */
   export type ContractMap = Shared.ContractMap<Address>;
 
   export type Protocol = `${enums.Protocol}` | enums.Protocol;

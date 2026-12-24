@@ -1,12 +1,17 @@
 // Smoke-test the published package surface instead of only the source modules.
 //
-// Two regressions are easy to miss here:
+// Three regressions are easy to miss here:
 // 1. `sablier/evm` helper names can disappear from the emitted top-level
 //    declaration surface even when runtime exports still exist.
 // 2. file-style subpaths like `sablier/evm/helpers` or `sablier/evm/enums`
 //    break when `package.json` wildcard exports assume every subpath resolves to
 //    `*/index.d.ts`.
+// 3. `stripInternal` removes `@internal` types from the emitted declarations,
+//    which breaks any public alias that still references them. `skipLibCheck`
+//    hides the error and the alias degrades to `any`. Assert with `toBeAny`,
+//    since `toEqualTypeOf` passes on unresolved types.
 
+import type { Sablier } from "sablier";
 import {
   getEvmReleaseFeatures as getEvmReleaseFeaturesFromSubpath,
   hasClaimTo as hasClaimToFromRoot,
@@ -24,9 +29,15 @@ import {
   hasSponsor as hasSponsorFromReleases,
 } from "sablier/evm/releases";
 import { getEvmReleaseFeatures } from "sablier/evm/releases/features";
-import { describe, expect, it } from "vitest";
+import { describe, expect, expectTypeOf, it } from "vitest";
 
 describe("package exports", () => {
+  it("sablier declarations resolve the contract map types", () => {
+    expectTypeOf<Sablier.ContractMap>().not.toBeAny();
+    expectTypeOf<Sablier.EVM.ContractMap>().not.toBeAny();
+    expectTypeOf<Sablier.Solana.ProgramMap>().not.toBeAny();
+  });
+
   it("sablier root re-exports release-feature helpers", () => {
     expect(hasClaimToFromRoot(Version.Airdrops.V2_0)).toBe(true);
     expect(hasSponsorFromRoot(Version.Airdrops.V3_0)).toBe(true);

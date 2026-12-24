@@ -57,7 +57,6 @@ export namespace Shared {
 
   /**
    * Generic contract mapping that supports both simple addresses and address-with-block tuples.
-   * @internal
    */
   export type ContractMap<TAddress extends string> = {
     [contractName: string]: TAddress | [TAddress, number];
