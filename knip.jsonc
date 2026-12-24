@@ -8,13 +8,7 @@
     "src/solana/releases/**/idl.ts"
   ],
   "ignoreBinaries": ["just"],
-  "ignoreDependencies": [
-    "@biomejs/biome",
-    "@typescript/native-preview",
-    "concurrently",
-    "tsc-alias",
-    "tsx"
-  ],
+  "ignoreDependencies": ["@typescript/native-preview", "concurrently", "tsc-alias", "tsx"],
   "ignoreIssues": {
     "src/evm/releases/features.ts": ["duplicates"],
     "src/helpers.ts": ["duplicates"],

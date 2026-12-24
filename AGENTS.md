@@ -16,7 +16,7 @@ After generating code, run these commands **in order**.
 
 2. **`just biome-lint <files>`** — lint JS/TS/JSON/CSS/GraphQL (skip if none changed)
 
-3. **`just tsc-check`** — verify TypeScript types (always run on entire project)
+3. **`just type-check`** — verify TypeScript types (always run on entire project)
 
 **Examples:**
 
@@ -25,7 +25,7 @@ After generating code, run these commands **in order**.
 just biome-lint src/evm/chains/specs.ts src/shapes/constants.ts
 
 # TypeScript check always runs on entire project
-just tsc-check
+just type-check
 ```
 
 If any command fails, analyze the errors and fix them before continuing. Then run `just biome-write <changed files>` to
@@ -63,7 +63,7 @@ just test <file>            # Run specific test file
 just biome-lint <files>     # Lint changed files
 just biome-check <files>    # Check lint and formatting in changed files
 just biome-write <files>    # Auto-fix changed files
-just tsc-check              # TypeScript validation
+just type-check              # TypeScript validation
 just clean                  # Remove dist/
 
 # CLI usage (after build)
