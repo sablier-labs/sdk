@@ -117,6 +117,43 @@ describe("contractsQueries.get", () => {
   });
 });
 
+describe("contractsQueries.getAll", () => {
+  const release = sablier.evm.releases.getLatest({ protocol: "lockup" });
+
+  it("should return all contracts when chainId is omitted or undefined", () => {
+    const allContracts = allEvmReleases.flatMap((r) => r.deployments.flatMap((d) => d.contracts));
+
+    expect(sablier.evm.contracts.getAll()).toHaveLength(allContracts.length);
+    expect(sablier.evm.contracts.getAll({ chainId: undefined })).toHaveLength(allContracts.length);
+  });
+
+  it("should return only the contracts on a supported chain", () => {
+    const [deployment] = release.deployments;
+
+    const result = sablier.evm.contracts.getAll({ chainId: deployment.chainId, release });
+
+    expect(result).toStrictEqual(deployment.contracts);
+  });
+
+  it.each([0, Number.NaN, -1])("should return undefined for unsupported chainId %s", (chainId) => {
+    expect(sablier.evm.contracts.getAll({ chainId })).toBeUndefined();
+    expect(sablier.evm.contracts.getAll({ chainId, protocol: "lockup" })).toBeUndefined();
+    expect(sablier.evm.contracts.getAll({ chainId, release })).toBeUndefined();
+  });
+});
+
+describe("releasesQueries.getFirst", () => {
+  it("should return the first release when chainId is omitted", () => {
+    const [firstRelease] = sablier.evm.releases.getAll({ protocol: "lockup" });
+
+    expect(sablier.evm.releases.getFirst({ protocol: "lockup" })).toBe(firstRelease);
+  });
+
+  it.each([0, Number.NaN, -1])("should return undefined for unsupported chainId %s", (chainId) => {
+    expect(sablier.evm.releases.getFirst({ chainId, protocol: "lockup" })).toBeUndefined();
+  });
+});
+
 describe("contractsQueries.getLatestByName", () => {
   it("should return contract from the latest release", () => {
     const release = sablier.evm.releases.getLatest({ protocol: "lockup" });

@@ -47,7 +47,7 @@ export function createReleasesQueries<
       const { protocol, chainId } = opts;
       const list = Object.values(releases[protocol]) as TRelease[];
 
-      if (chainId) {
+      if (chainId !== undefined) {
         return list.find((r) => r.deployments.some((d) => d.chainId === chainId));
       }
 
@@ -170,11 +170,11 @@ export function createContractsQueries<
     deployments: TDeployment[],
     chainId?: number
   ): TContract[] | undefined => {
-    const filtered = chainId ? deployments.filter((d) => d.chainId === chainId) : deployments;
-    if (chainId && filtered.length === 0) {
-      return undefined;
+    if (chainId === undefined) {
+      return deployments.flatMap(getItems);
     }
-    return filtered.flatMap(getItems);
+    const filtered = deployments.filter((d) => d.chainId === chainId);
+    return filtered.length === 0 ? undefined : filtered.flatMap(getItems);
   };
 
   return {
