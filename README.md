@@ -35,7 +35,7 @@ See [DOCS.md](./DOCS.md) for usage, query APIs, helpers, and data layouts.
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md).
+See [CONTRIBUTING.md](https://github.com/sablier-labs/sdk/blob/main/CONTRIBUTING.md).
 
 ## Links
 
